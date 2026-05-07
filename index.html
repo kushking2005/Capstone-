@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remote Work and the New Geography of Labor Markets — Kush Arora</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1a1d26;
+      --muted: #5c6370;
+      --accent: #2c5282;
+      --accent-soft: #e8eef6;
+      --border: #d8dee8;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(26, 29, 38, 0.08);
+      --max-w: 720px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    header.hero {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.45rem, 4vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--accent);
+    }
+
+    .byline {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      color: var(--muted);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .thesis {
+      margin: 0;
+      font-size: 1.05rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 1rem;
+      color: var(--text);
+    }
+
+    section {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    section h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.15rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--accent);
+      font-weight: 650;
+    }
+
+    section h3 {
+      margin: 1.25rem 0 0.5rem;
+      font-size: 1rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    section p,
+    section ul {
+      margin: 0 0 0.85rem;
+    }
+
+    section ul {
+      padding-left: 1.25rem;
+    }
+
+    section li {
+      margin-bottom: 0.35rem;
+    }
+
+    .rq {
+      font-style: italic;
+      background: var(--accent-soft);
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .cards {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 560px) {
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+
+    .card strong {
+      display: block;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .card .stat {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 0.35rem;
+    }
+
+    .lit-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .lit-list li {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lit-list li:last-child {
+      border-bottom: none;
+    }
+
+    .lit-list cite {
+      font-style: normal;
+      font-weight: 600;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.92rem;
+      color: var(--accent);
+    }
+
+    .interactive-panel {
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 100%);
+    }
+
+    .slider-row {
+      margin: 1rem 0 1.25rem;
+    }
+
+    .slider-row label {
+      display: block;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .slider-row input[type="range"] {
+      width: 100%;
+      max-width: 100%;
+      height: 8px;
+      accent-color: var(--accent);
+    }
+
+    .wfh-value {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .outcomes {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 520px) {
+      .outcomes {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .outcome {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+    }
+
+    .outcome dt {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 0 0 0.25rem;
+    }
+
+    .outcome dd {
+      margin: 0;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 1rem 0 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>Remote Work and the New Geography of Labor Markets</h1>
+      <p class="byline">Kush Arora · Capstone project</p>
+      <p class="thesis">
+        After COVID-19, remote and hybrid work stayed far above pre-2020 levels and weakened the traditional link between where people live and where their employer is located—reshaping migration, housing demand, downtown activity, and how cities should plan for economic development.
+      </p>
+    </header>
+
+    <section aria-labelledby="desc-heading">
+      <h2 id="desc-heading">Project description</h2>
+
+      <h3>Context</h3>
+      <p>
+        Work-from-home (WFH) rose sharply in 2020 and has remained materially elevated. That flexibility lets many workers sort across states and neighborhoods for taxes and housing while keeping the same job, and it changes how firms hire and separate workers who live far from the office. At the same time, evidence on aggregate productivity effects remains mixed by sector and measurement, while central business districts and office-heavy job centers face weaker foot traffic and real-estate pressure than many suburban or smaller markets.
+      </p>
+
+      <h3>Literature</h3>
+      <p>
+        This project draws on empirical work using matched employer–employee data (e.g., home–employer distance and migration), policy syntheses on economic development and remote work, systematic reviews of telecommuting and urbanization, regional transportation studies linking WFH to traffic recovery, and urban theory on hybrid work in monocentric cities.
+      </p>
+
+      <h3>Research question</h3>
+      <p class="rq">
+        How has remote work changed where people live, how firms adjust hiring and separations for distant workers, and what it implies for housing, transportation, and economic-development policy in cities and regions?
+      </p>
+    </section>
+
+    <section aria-labelledby="evidence-heading">
+      <h2 id="evidence-heading">Key evidence</h2>
+      <div class="cards">
+        <div class="card">
+          <strong>Home–employer distance (U.S., balanced employer panel)</strong>
+          <div class="stat">15 → 26 miles</div>
+          <p>Mean distance from home to the employer’s nearest worksite rose from about 15 miles in 2019 to 26 miles in 2024 (Akan et al., NBER WP 33582).</p>
+        </div>
+        <div class="card">
+          <strong>“Distant” employees (50+ miles from worksite)</strong>
+          <div class="stat">&lt;4% → ~10%</div>
+          <p>The share living more than 50 miles from the nearest worksite increased from under 4% to nearly 10% by 2024; post–March 2020 hires drive much of this rise.</p>
+        </div>
+        <div class="card">
+          <strong>Taxes and housing (same-employer movers)</strong>
+          <div class="stat">Re-sorting</div>
+          <p>After 2020, continuing employees show net movement toward lower state income-tax rates and toward zip codes with lower home-value indices, especially among high earners.</p>
+        </div>
+        <div class="card">
+          <strong>Firm labor dynamics</strong>
+          <div class="stat">Flexible margin</div>
+          <p>Far employees tend to have higher hiring rates when firms expand and higher separation rates when firms contract, relative to near workers (Akan et al.).</p>
+        </div>
+        <div class="card">
+          <strong>Geography and real estate</strong>
+          <div class="stat">Beyond the core</div>
+          <p>Syntheses point to job-listing and activity shifting away from some dense central metros toward smaller markets and fringe areas, with uneven office and residential outcomes (CRS R48528; related literature).</p>
+        </div>
+        <div class="card">
+          <strong>Traffic and planning</strong>
+          <div class="stat">Sector mix</div>
+          <p>Higher WFH is associated with weaker traffic recovery at workplace destinations; industry composition matters strongly for post-pandemic patterns (e.g., Bay Area–Central Valley megaregion work).</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="lit-heading">
+      <h2 id="lit-heading">Sources and what they add</h2>
+      <ul class="lit-list">
+        <li>
+          <cite>Akan et al. — <em>The New Geography of Labor Markets</em> (NBER WP 33582)</cite>
+          <p>Micro evidence on home–employer distance, heterogeneity by sector and earnings, tax and housing sorting, and firm-level hiring and separation patterns for distant vs. near workers.</p>
+        </li>
+        <li>
+          <cite>CRS — Economic development implications of remote work (R48528)</cite>
+          <p>Broad synthesis of productivity uncertainty, wage and inequality channels, geographic reallocation, real estate, and congressional policy options.</p>
+        </li>
+        <li>
+          <cite>Kyriakopoulou &amp; Picard — “The Zoom City” (2021)</cite>
+          <p>Monocentric-city theory: WFH can lower core business rents, reshape residential rents, and create non-monotonic productivity effects via agglomeration spillovers.</p>
+        </li>
+        <li>
+          <cite>Okoli et al. (2024) — systematic review</cite>
+          <p>Structured synthesis of telecommuting and U.S. urbanization, including relocation, environmental and policy themes.</p>
+        </li>
+        <li>
+          <cite>Boarnet et al. (2024) — Bay Area–Central Valley</cite>
+          <p>Regional evidence linking WFH, destination traffic, migration, and implications for transportation forecasting and land use.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="interactive-panel" aria-labelledby="interactive-heading">
+      <h2 id="interactive-heading">Interactive: hypothetical WFH intensity</h2>
+      <p>
+        Move the slider to set a hypothetical share of paid workdays done from home. The labels below are illustrative “stress-test” readings for planning and urban economics—not a calibrated forecast.
+      </p>
+      <div class="slider-row">
+        <label for="wfh-slider">
+          Work-from-home share of paid workdays:
+          <span class="wfh-value" id="wfh-pct" aria-live="polite">26%</span>
+        </label>
+        <input
+          type="range"
+          id="wfh-slider"
+          name="wfh"
+          min="0"
+          max="60"
+          value="26"
+          step="1"
+          aria-valuemin="0"
+          aria-valuemax="60"
+          aria-valuenow="26"
+          aria-valuetext="26 percent work from home"
+        />
+      </div>
+      <dl class="outcomes">
+        <div class="outcome">
+          <dt>Home–employer distance pressure</dt>
+          <dd id="out-distance">—</dd>
+        </div>
+        <div class="outcome">
+          <dt>Downtown foot-traffic pressure</dt>
+          <dd id="out-downtown">—</dd>
+        </div>
+        <div class="outcome">
+          <dt>Residential demand shift</dt>
+          <dd id="out-residential">—</dd>
+        </div>
+        <div class="outcome">
+          <dt>Planning takeaway</dt>
+          <dd id="out-planning">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="conclusion-heading">
+      <h2 id="conclusion-heading">Conclusion and policy implications</h2>
+      <p>
+        If remote and hybrid work remain a durable part of the labor market, cities and regions face overlapping challenges: maintaining downtown service ecosystems when commuter demand is uneven, updating transportation models for heterogeneous WFH by industry, addressing housing and sorting incentives (including tax and fiscal spillovers), and narrowing disparities in who can work remotely through broadband and workforce development. Evidence quality and local context vary, so policy should combine national lessons with place-specific data.
+      </p>
+    </section>
+
+    <footer>
+      <p>Static HTML — open locally or deploy to GitHub Pages, Netlify, or Vercel for a live URL.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var slider = document.getElementById("wfh-slider");
+      var pctEl = document.getElementById("wfh-pct");
+      var outDistance = document.getElementById("out-distance");
+      var outDowntown = document.getElementById("out-downtown");
+      var outResidential = document.getElementById("out-residential");
+      var outPlanning = document.getElementById("out-planning");
+
+      function band(v, low, high) {
+        if (v <= low) return "low";
+        if (v <= high) return "moderate";
+        return "high";
+      }
+
+      function update() {
+        var v = parseInt(slider.value, 10);
+        pctEl.textContent = v + "%";
+        slider.setAttribute("aria-valuenow", String(v));
+        slider.setAttribute("aria-valuetext", v + " percent work from home");
+
+        var d = band(v, 15, 35);
+        var dt = band(v, 20, 40);
+        var r = band(v, 18, 38);
+
+        var distanceLabel =
+          d === "low"
+            ? "Low — residence and job location stay relatively coupled."
+            : d === "moderate"
+            ? "Moderate — more workers can live farther from the worksite; distance distributions widen."
+            : "High — strong incentives for longer home–employer separation for remote-suitable jobs.";
+
+        var downtownLabel =
+          dt === "low"
+            ? "Low — office-centered activity and commuting patterns look closer to pre-2020 norms."
+            : dt === "moderate"
+            ? "Moderate — CBDs and office corridors see mixed recovery; sector mix matters."
+            : "High — persistent pressure on downtown foot traffic and office-heavy destinations.";
+
+        var residentialLabel =
+          r === "low"
+            ? "Core-focused — demand relatively concentrated near traditional employment centers."
+            : r === "moderate"
+            ? "Mixed — suburban, exurban, and secondary markets gain alongside some core strength."
+            : "Suburban / exurban tilt — stronger sorting toward cheaper housing and flexible locations where remote work is viable.";
+
+        var planningLabel =
+          v <= 15
+            ? "Prioritize traditional commute-based capacity and central employment access."
+            : v <= 35
+            ? "Blend commute investments with broadband, housing flexibility, and downtown adaptation scenarios."
+            : "Explicitly model hybrid work in traffic, fiscal, and economic-development plans; support equitable remote-work access.";
+
+        outDistance.textContent = distanceLabel;
+        outDowntown.textContent = downtownLabel;
+        outResidential.textContent = residentialLabel;
+        outPlanning.textContent = planningLabel;
+      }
+
+      slider.addEventListener("input", update);
+      slider.addEventListener("change", update);
+      update();
+    })();
+  </script>
+</body>
+</html>
